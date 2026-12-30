@@ -21,6 +21,7 @@ docker compose up --build -d
 - **사진 업로드:** AWS 키가 없으면 S3 대신 `uploads` 볼륨에 저장하고 백엔드가 `/uploads/...` 주소로 보여줍니다.
 - **BTS 멤버 계정:** 백엔드가 뜰 때 RM, Jin, SUGA, j-hope, Jimin, V, JungKook 멤버 계정(`isMember: true`)을 자동으로 만듭니다. 이미 있으면 건너뜁니다. 멤버 계정으로 로그인하려면 `.env`에 `MEMBER_PASSWORD`를 정하고 처음 띄우세요. 끄려면 `SEED_MEMBERS=false`. 예전 S3의 멤버 사진은 지워져 있어 기본 프로필 사진을 씁니다. Prisma 관리 화면에서 `profile`을 바꿀 수 있습니다.
 - **멤버 자동 답글:** 원래 컨셉은 AI가 게시글을 보고 BTS 멤버 말투로 답글을 다는 것이었습니다. 모델을 연결하면 비용이 들어서 지금은 정해 둔 문구에서 고르는 스텁으로 대신합니다. 글을 올리면 몇 초 뒤 멤버 한 명이 답글을 답니다. 글에 멤버 이름(예: 지민, 정국)이 있으면 그 멤버, 없으면 작성자의 최애 멤버, 그것도 없으면 아무 멤버가 답합니다. 댓글에 멤버 이름을 쓰면 그 멤버가 답합니다. 화면에는 "자동 답글" 표시가 붙고, 실제 멤버가 쓴 글이 아닙니다. 문구와 규칙은 [`backend/src/memberReply.js`](backend/src/memberReply.js)에 있고, 진짜 모델로 바꿀 때는 그 파일의 `generateReply()`만 바꾸면 됩니다. 끄려면 `MEMBER_REPLY=false`, 답글까지 걸리는 시간은 `MEMBER_REPLY_DELAY_MS`(기본 3000).
+- **동작 확인:** 띄운 뒤 `scripts/smoke-test.sh`를 실행하면 가입, 인증, 로그인, 사진 업로드, 글쓰기, 멤버 자동 답글, 웹 화면까지 차례로 확인합니다. GitHub Actions에서도 push와 PR마다 같은 검사가 돕니다.
 - **끄기:** `docker compose down` (데이터까지 지우려면 `docker compose down -v`)
 
 ### 서버에 배포할 때
@@ -37,6 +38,7 @@ armystagram/
 ├── original/          2026-12-29까지의 원본 그대로 (고치지 않음, 아래 "원본 보관" 참고)
 ├── docker-compose.yml   mysql → prisma(1.34) → backend → web 를 한 번에 띄움
 ├── .env.example         배포용 설정 예시
+├── scripts/smoke-test.sh  띄운 전체가 동작하는지 확인하는 스크립트
 ├── backend/             GraphQL Yoga + Prisma 1 (Dockerfile 포함)
 ├── web/                 React 웹 (Dockerfile: 빌드 후 nginx로 서빙)
 └── app/                 React Native(Expo 38) 앱. Docker 대상 아님
