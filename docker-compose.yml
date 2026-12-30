@@ -51,6 +51,9 @@ services:
       # 처음 뜰 때 BTS 멤버 계정 7개를 만든다. 끄려면 false
       SEED_MEMBERS: ${SEED_MEMBERS:-true}
       MEMBER_PASSWORD: ${MEMBER_PASSWORD:-}
+      # 글과 댓글에 멤버가 자동 답글을 단다 (정해진 문구, backend/src/memberReply.js)
+      MEMBER_REPLY: ${MEMBER_REPLY:-true}
+      MEMBER_REPLY_DELAY_MS: ${MEMBER_REPLY_DELAY_MS:-3000}
       # 비워 두면 업로드는 backend 컨테이너의 uploads/ 에, 가입 인증 메일은 로그에만 남는다
       AWS_KEY: ${AWS_KEY:-}
       AWS_SECRET: ${AWS_SECRET:-}

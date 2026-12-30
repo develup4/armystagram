@@ -73,6 +73,16 @@ const InfluencerBadge = styled(InfluencerComment)`
   margin-bottom: 2px;
 `;
 
+// 멤버 자동 답글 표시 (실제 멤버가 쓴 글이 아님)
+const AutoReply = styled.span`
+  margin-left: 6px;
+  padding: 0 4px;
+  border: 1px solid #dbdbdb;
+  border-radius: 3px;
+  font-size: 9px;
+  color: #8e8e8e;
+`;
+
 const PictureCount = styled.span`
   display: block;
   margin-top: 2px;
@@ -406,6 +416,7 @@ export default ({
                       <InfluencerComment src={InfluencerIcon} />
                     )}
                     {comment.text}
+                    {comment.byMember && <AutoReply>자동 답글</AutoReply>}
                   </Comment>
                 )
             )}
