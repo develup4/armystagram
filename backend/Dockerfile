@@ -8,5 +8,5 @@ COPY . .
 # prebuild 단계에서 prisma generate가 돌며 generated/prisma-client 를 만든다
 RUN PRISMA_ENDPOINT=http://prisma:4466 yarn build
 EXPOSE 4000
-# 처음 뜰 때 Prisma 서버에 datamodel 을 반영(prisma deploy)한 뒤 서버를 켠다
-CMD ["sh", "-c", "until yarn -s deploy; do echo 'Prisma 서버를 기다리는 중'; sleep 3; done && node build/server.js"]
+# 뜰 때마다 Prisma 서버에 datamodel 을 반영(prisma deploy)하고, BTS 멤버 계정을 만든 뒤(이미 있으면 건너뜀) 서버를 켠다
+CMD ["sh", "-c", "until yarn -s deploy; do echo 'Prisma 서버를 기다리는 중'; sleep 3; done && if [ \"$SEED_MEMBERS\" != false ]; then node build/seed.js; fi && node build/server.js"]

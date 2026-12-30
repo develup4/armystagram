@@ -19,7 +19,7 @@ docker compose up --build -d
 
 - **회원가입 인증키:** 메일 설정이 없으면 인증 메일 대신 백엔드 로그에 남습니다. `docker compose logs backend | grep "Generated secret"` 으로 확인해 입력하세요.
 - **사진 업로드:** AWS 키가 없으면 S3 대신 `uploads` 볼륨에 저장하고 백엔드가 `/uploads/...` 주소로 보여줍니다.
-- **BTS 멤버 계정:** 새 데이터베이스는 비어 있습니다. 멤버로 쓸 계정을 만든 뒤 Prisma 관리 화면에서 `isMember`를 `true`로 바꾸면 멤버 패널과 멤버 리액션에 나옵니다. 예전 프로필 사진(S3) 주소는 더 이상 열리지 않을 수 있습니다.
+- **BTS 멤버 계정:** 백엔드가 뜰 때 RM, Jin, SUGA, j-hope, Jimin, V, JungKook 멤버 계정(`isMember: true`)을 자동으로 만듭니다. 이미 있으면 건너뜁니다. 멤버 계정으로 로그인하려면 `.env`에 `MEMBER_PASSWORD`를 정하고 처음 띄우세요. 끄려면 `SEED_MEMBERS=false`. 예전 S3의 멤버 사진은 지워져 있어 기본 프로필 사진을 씁니다. Prisma 관리 화면에서 `profile`을 바꿀 수 있습니다.
 - **끄기:** `docker compose down` (데이터까지 지우려면 `docker compose down -v`)
 
 ### 서버에 배포할 때
@@ -33,6 +33,7 @@ S3와 Mailgun 키를 넣으면 원래처럼 S3 업로드와 인증 메일을 씁
 ### 구성
 ```
 armystagram/
+├── original/          2026-12-29까지의 원본 그대로 (고치지 않음, 아래 "원본 보관" 참고)
 ├── docker-compose.yml   mysql → prisma(1.34) → backend → web 를 한 번에 띄움
 ├── .env.example         배포용 설정 예시
 ├── backend/             GraphQL Yoga + Prisma 1 (Dockerfile 포함)
@@ -61,6 +62,9 @@ armystagram/
 - React Native
 - Styled Component
 - Apollo Client
+
+## 원본 보관
+[`original/`](original)은 2026년 12월 29일까지 손으로 작성한 코드와 README를 한 글자도 바꾸지 않고 보관한 곳입니다. 원래 README는 [`original/README.md`](original/README.md)에 있고, 같은 시점에 `original` 태그도 달려 있습니다. 이 폴더가 조금이라도 바뀌면 `Protect original` 검사(`.github/workflows/protect-original.yml`)가 실패하고, `CODEOWNERS`로 저장소 주인의 리뷰가 필요하게 해 두었습니다. 새로 고칠 것은 바깥 폴더에 만드세요.
 
 ## License
 MIT license
