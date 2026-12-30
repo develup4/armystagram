@@ -1,4 +1,5 @@
-endpoint: 'https://armystagram-prisma-f517a8c05d.herokuapp.com/armystagram-prisma/prod'
+# 원래 주소: https://armystagram-prisma-f517a8c05d.herokuapp.com/armystagram-prisma/prod (서비스 종료)
+endpoint: ${env:PRISMA_ENDPOINT}
 datamodel: datamodel.prisma
 
 generate:

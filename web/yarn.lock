@@ -9368,15 +9368,6 @@ react-helmet@5.2.0:
     prop-types "^15.5.4"
     react-side-effect "^1.1.0"
 
-"react-helmet@git://github.com/therocketlab/react-helmet.git#fix-deep-equal":
-  version "5.2.0"
-  resolved "git://github.com/therocketlab/react-helmet.git#853f325cf4a948d4f321cfa90fd566fa943e23ef"
-  dependencies:
-    object-assign "^4.1.1"
-    prop-types "^15.5.4"
-    react-fast-compare "^2.0.2"
-    react-side-effect "^1.1.0"
-
 react-is@^16.6.0, react-is@^16.7.0, react-is@^16.8.0, react-is@^16.8.1:
   version "16.13.1"
   resolved "https://registry.yarnpkg.com/react-is/-/react-is-16.13.1.tgz#789729a4dc36de2999dc156dd6c1d9c18cea56a4"
@@ -9890,17 +9881,6 @@ ripemd160@^2.0.0, ripemd160@^2.0.1:
   dependencies:
     hash-base "^3.0.0"
     inherits "^2.0.1"
-
-rl-react-helmet@5.2.0:
-  version "5.2.0"
-  resolved "https://registry.yarnpkg.com/rl-react-helmet/-/rl-react-helmet-5.2.0.tgz#a5e4530a88475ddca9f7ac5d8c5aad2d95a4c7cc"
-  integrity sha512-KvSikNTAkwMRZWeUnhCqD53zFMJDd3ed5JS8PBfF4WZvDJObL3QGu5kKZ2qTk5+1CrWbQFYYdBKmVkb1QzC9lw==
-  dependencies:
-    object-assign "^4.1.1"
-    prop-types "^15.5.4"
-    react-fast-compare "^2.0.2"
-    react-helmet "git://github.com/therocketlab/react-helmet.git#fix-deep-equal"
-    react-side-effect "^1.1.0"
 
 rsvp@^3.3.3:
   version "3.6.2"

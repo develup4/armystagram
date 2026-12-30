@@ -1,5 +1,5 @@
 import React from 'react';
-import { Helmet } from 'rl-react-helmet';
+import { Helmet } from 'react-helmet';
 import Header from '../../Components/Header';
 import ImageMasonry from '../../Components/PinterestStyle';
 import PropTypes from 'prop-types';

@@ -1,0 +1,7 @@
+node_modules/
+build/
+generated/
+uploads/
+.env
+.DS_Store
+yarn-error.log

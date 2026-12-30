@@ -9,6 +9,11 @@ export const generateSecret = () => {
 };
 
 const sendMail = (email) => {
+  // Mailgun 설정이 없으면(로컬, 도커) 메일 대신 로그에 남긴다. 인증키는 `docker compose logs backend`에서 확인
+  if (!process.env.MAILGUN_API) {
+    console.log(`[mail skipped] to ${email.to}: ${email.subject}`);
+    return Promise.resolve();
+  }
   const option = {
     auth: {
       api_key: process.env.MAILGUN_API,
