@@ -1,5 +1,5 @@
 import { prisma } from '../../../../generated/prisma-client';
-import { generateSecret, sendSecretMail } from '../../../utils';
+import { generateSecret, sendSecretMail, defaultProfile } from '../../../utils';
 import sha256 from 'sha256';
 
 export default {
@@ -30,6 +30,7 @@ export default {
           username,
           email,
           password,
+          profile: defaultProfile(),
         });
 
         // Update secret

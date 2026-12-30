@@ -1,5 +1,5 @@
 import React from 'react';
-import { Helmet } from 'rl-react-helmet';
+import { Helmet } from 'react-helmet';
 import { toast } from 'react-toastify';
 import { withRouter } from 'react-router-dom';
 

@@ -54,6 +54,7 @@ export const GET_ME = gql`
         comments {
           id
           text
+          byMember
           user {
             id
             username
@@ -121,6 +122,7 @@ export const GET_USER = gql`
         comments {
           id
           text
+          byMember
           user {
             id
             username

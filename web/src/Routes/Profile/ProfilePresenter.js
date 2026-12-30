@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'rl-react-helmet';
+import { Helmet } from 'react-helmet';
 import styled, { keyframes } from 'styled-components';
 import Header from '../../Components/Header';
 import ProfilePicture from '../../Components/ProfilePicture';

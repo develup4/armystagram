@@ -68,7 +68,7 @@ const UploadPanelContainer = ({ isLogin, loading, setMutationLoading }) => {
 
       await axios({
         method: 'POST',
-        url: process.env.NODE_ENV === 'development'? 'http://localhost:4000/api/upload': 'https://armystagram-backend.herokuapp.com/api/upload',
+        url: `${process.env.REACT_APP_API_URL || (process.env.NODE_ENV === 'development' ? 'http://localhost:4000' : 'https://armystagram-backend.herokuapp.com')}/api/upload`,
         data: formData,
         headers: {
           'Content-Type': 'multipart/form-data',

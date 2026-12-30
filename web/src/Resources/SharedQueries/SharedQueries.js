@@ -71,6 +71,7 @@ export const SEE_FILTERED_POSTS = gql`
       comments {
         id
         text
+        byMember
         user {
           id
           username
