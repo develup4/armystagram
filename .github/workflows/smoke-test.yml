@@ -1,0 +1,26 @@
+# 도커 이미지를 빌드해 전체를 띄우고, scripts/smoke-test.sh 로 가입부터 멤버 자동 답글까지 확인한다.
+name: Docker smoke test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    name: 도커로 띄워서 확인
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start
+        run: docker compose up --build -d
+      - name: Smoke test
+        run: scripts/smoke-test.sh
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --tail 200
+      - name: Stop
+        if: always()
+        run: docker compose down -v
