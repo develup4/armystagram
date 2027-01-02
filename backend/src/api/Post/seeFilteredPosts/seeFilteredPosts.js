@@ -23,7 +23,7 @@ export default {
             orderBy: 'createdAt_DESC',
           });
         } else {
-          const a = await prisma.posts({
+          return await prisma.posts({
             where: {
               AND: [
                 { user: { username: memberName } },
@@ -32,8 +32,6 @@ export default {
             },
             orderBy: 'createdAt_DESC',
           });
-          console.log(a);
-          return a;
         }
       }
 
@@ -75,8 +73,6 @@ export default {
           },
         });
       }
-
-      console.log(conditions);
 
       return await prisma.posts({
         where: {

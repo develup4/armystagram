@@ -109,7 +109,7 @@ const Files = styled.div`
 const File = styled.div`
   max-width: 100%;
   width: 100%;
-  height: 650px;
+  height: 100%;
   position: absolute;
   top: 0;
   background-image: url(${(props) => props.src});
@@ -182,7 +182,7 @@ const Avatars = styled(AvatarGroup)`
 `;
 
 const Caption = styled.div`
-  width: 625px;
+  overflow-wrap: anywhere;
   line-height: 1.2;
   margin-top: 10px;
   margin-bottom: 12px;
@@ -266,6 +266,7 @@ export default ({
 }) => {
   const classes = useStyles();
   const foldCommentNumber = 4;
+  const slideSize = Math.min(648, document.documentElement.clientWidth - 2);
 
   // Initate view type
   if (files.length > 1 && viewType === 'SINGLE') {
@@ -296,7 +297,7 @@ export default ({
         )}
       </Header>
 
-      {viewType === 'SINGLE' && files && (
+      {viewType === 'SINGLE' && files[0] && (
         <Files>
           <File key={files[0].id} src={files[0].url} />
         </Files>
@@ -304,8 +305,8 @@ export default ({
       {viewType === 'SLIDE' && (
         <SimpleImageSlider
           showBullets={true}
-          width={648}
-          height={648}
+          width={slideSize}
+          height={slideSize}
           images={files}
           navStyle={2}
         />

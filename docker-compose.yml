@@ -24,7 +24,8 @@ services:
       mysql:
         condition: service_healthy
     ports:
-      - "4466:4466"
+      # 비밀번호 없이 데이터를 모두 고칠 수 있는 화면이라 이 컴퓨터에서만 열린다
+      - "127.0.0.1:4466:4466"
     environment:
       PRISMA_CONFIG: |
         port: 4466

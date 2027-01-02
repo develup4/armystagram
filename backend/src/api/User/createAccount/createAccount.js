@@ -1,12 +1,11 @@
 import { prisma } from '../../../../generated/prisma-client';
-import { generateSecret, sendSecretMail, defaultProfile } from '../../../utils';
-import sha256 from 'sha256';
+import { generateSecret, sendSecretMail, defaultProfile, hashPassword } from '../../../utils';
 
 export default {
   Mutation: {
     createAccount: async (_, args) => {
       const { username, email, password } = args;
-      console.log(`SignUp attempt ${username} ${email} ${password}`);
+      console.log(`SignUp attempt ${username} ${email}`);
 
       // Check exist
       const exists = await prisma.$exists.user({
@@ -25,19 +24,17 @@ export default {
         await sendSecretMail(email, Secret);
         console.log(`Send secret mail to ${email}`);
 
-        // Create User
         await prisma.createUser({
           username,
           email,
-          password,
+          password: await hashPassword(password),
           profile: defaultProfile(),
+          Secret,
         });
-
-        // Update secret
-        await prisma.updateUser({ data: { Secret }, where: { email } });
         return 'SUCCESS';
       } catch (e) {
-        return e;
+        console.error('SignUp failed', e);
+        return '가입하지 못했어요. 잠시 뒤 다시 시도해 주세요';
       }
     },
   },

@@ -17,10 +17,15 @@ const Wrapper = styled.div`
   padding: 0px;
   display: flex;
   justify-content: space-around;
+  @media (max-width: 960px) {
+    flex-direction: column;
+    align-items: center;
+  }
 `;
 
 const LeftPanel = styled.div`
-  width: 650px;
+  width: 100%;
+  max-width: 650px;
   display: flex;
   flex-direction: column;
 `;
@@ -31,10 +36,18 @@ const RightPanel = styled.div`
   justify-content: flex-start;
   width: 285px;
   padding-left: 30px;
+  /* 폰에서는 로그인과 글쓰기가 피드 위에 온다 */
+  @media (max-width: 960px) {
+    order: -1;
+    padding-left: 0;
+  }
 `;
 
 const RigitFixedWrapper = styled.div`
   position: fixed;
+  @media (max-width: 960px) {
+    position: static;
+  }
 `;
 
 const PostWrapper = styled.div`

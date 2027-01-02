@@ -33,6 +33,9 @@ const ProfileHeader = styled.header`
 
 const HeaderColumn = styled.div`
   margin-left: 100px;
+  @media (max-width: 700px) {
+    margin-left: 15px;
+  }
 `;
 
 const gradient = keyframes`
@@ -123,16 +126,22 @@ const MenuTab = styled(Tabs)`
 
 const Posts = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, 300px);
-  grid-template-rows: 300px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: 300px;
   grid-gap: 15px;
+  @media (max-width: 935px) {
+    grid-auto-rows: 32vw;
+    grid-gap: 2vw;
+  }
 `;
 
 const Followers = styled.div`
   display: grid;
   justify-content: center;
   grid-template-columns: repeat(2, 400px);
+  @media (max-width: 860px) {
+    grid-template-columns: minmax(0, 400px);
+  }
   grid-template-rows: 200px;
   grid-auto-rows: 200px;
   grid-gap: 30px;
@@ -256,7 +265,7 @@ export default ({
           {selectedTab === 0 && (
             <Posts>
               {posts &&
-                posts.map((post, index) => (
+                posts.filter((post) => post.files[0]).map((post, index) => (
                   <SquarePost
                     key={index}
                     likeCount={post.likeCount}
@@ -270,7 +279,7 @@ export default ({
           {selectedTab === 1 && (
             <Posts>
               {likePosts &&
-                likePosts.map((post, index) => (
+                likePosts.filter((post) => post.files[0]).map((post, index) => (
                   <SquarePost
                     key={index}
                     likeCount={post.likeCount}

@@ -66,29 +66,26 @@ const UploadPanelContainer = ({ isLogin, loading, setMutationLoading }) => {
         formData.append('arrayOfFilesName', picture);
       });
 
-      await axios({
+      const { data: files } = await axios({
         method: 'POST',
         url: `${process.env.REACT_APP_API_URL || (process.env.NODE_ENV === 'development' ? 'http://localhost:4000' : 'https://armystagram-backend.herokuapp.com')}/api/upload`,
         data: formData,
         headers: {
-          'Content-Type': 'multipart/form-data',
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
-      }).then(function (response) {
-        console.log(response.data);
-
-        // Mutation
-        uploadMutation({
-          variables: {
-            files: response.data,
-            caption: caption.value,
-            hashtags,
-          },
-        });
-
-        window.location.reload();
       });
+
+      // 글이 저장된 뒤에 새로고침한다. 기다리지 않으면 올리다가 끊긴다
+      await uploadMutation({
+        variables: {
+          files,
+          caption: caption.value,
+          hashtags: hashtags.filter(Boolean),
+        },
+      });
+      window.location.reload();
     } catch (e) {
-      toast.error(e);
+      toast.error((e.response && e.response.data && e.response.data.error) || '올리지 못했어요. 잠시 뒤 다시 시도해 주세요');
     } finally {
       setMutationLoading(false);
     }

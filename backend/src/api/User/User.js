@@ -2,12 +2,16 @@ import { prisma } from '../../../generated/prisma-client';
 
 export default {
   User: {
+    // 이메일과 대화방은 본인에게만 보인다
+    email: ({ id, email }, _, { request }) =>
+      request.user && request.user.id === id ? email : null,
     posts: ({ id }) => prisma.user({ id }).posts(),
     following: ({ id }) => prisma.user({ id }).following(),
     followers: ({ id }) => prisma.user({ id }).followers(),
     likes: ({ id }) => prisma.user({ id }).likes(),
     comments: ({ id }) => prisma.user({ id }).comments(),
-    rooms: ({ id }) => prisma.user({ id }).rooms(),
+    rooms: ({ id }, _, { request }) =>
+      request.user && request.user.id === id ? prisma.user({ id }).rooms() : [],
     postsCount: ({ id }) =>
       prisma
         .postsConnection({ where: { user: { id } } })

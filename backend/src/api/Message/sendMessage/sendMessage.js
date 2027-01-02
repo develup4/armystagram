@@ -16,7 +16,8 @@ export default {
           });
         }
       } else {
-        room = await prisma.room({ id: roomId });
+        const joined = await prisma.$exists.room({ id: roomId, participants_some: { id: user.id } });
+        room = joined && (await prisma.room({ id: roomId }));
       }
       if (!room) {
         throw Error('Room not found');

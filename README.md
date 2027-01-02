@@ -15,11 +15,11 @@ docker compose up --build -d
 |---|---|
 | http://localhost:3000 | 웹 |
 | http://localhost:4000 | 백엔드 (GraphQL Playground) |
-| http://localhost:4466/_admin | Prisma 관리 화면 (데이터 직접 보기, 고치기) |
+| http://localhost:4466/_admin | Prisma 관리 화면 (데이터 직접 보기, 고치기). 띄운 컴퓨터에서만 열림 |
 
 - **회원가입 인증키:** 메일 설정이 없으면 인증 메일 대신 백엔드 로그에 남습니다. `docker compose logs backend | grep "Generated secret"` 으로 확인해 입력하세요.
 - **사진 업로드:** AWS 키가 없으면 S3 대신 `uploads` 볼륨에 저장하고 백엔드가 `/uploads/...` 주소로 보여줍니다.
-- **BTS 멤버 계정:** 백엔드가 뜰 때 RM, Jin, SUGA, j-hope, Jimin, V, JungKook 멤버 계정(`isMember: true`)을 자동으로 만듭니다. 이미 있으면 건너뜁니다. 멤버 계정으로 로그인하려면 `.env`에 `MEMBER_PASSWORD`를 정하고 처음 띄우세요. 끄려면 `SEED_MEMBERS=false`. 예전 S3의 멤버 사진은 지워져 있어 기본 프로필 사진을 씁니다. Prisma 관리 화면에서 `profile`을 바꿀 수 있습니다.
+- **BTS 멤버 계정:** 백엔드가 뜰 때 RM, Jin, SUGA, j-hope, Jimin, V, JungKook 멤버 계정(`isMember: true`)을 자동으로 만듭니다. 이미 있으면 건너뜁니다. 멤버 계정으로 로그인하려면 `.env`에 `MEMBER_PASSWORD`를 정하고 처음 띄우세요. 이메일은 `jimin@members.armystagram.local`처럼 `멤버이름(영어 소문자)@members.armystagram.local`입니다. 끄려면 `SEED_MEMBERS=false`. 예전 S3의 멤버 사진은 지워져 있어 기본 프로필 사진을 씁니다. Prisma 관리 화면에서 `profile`을 바꿀 수 있습니다.
 - **멤버 자동 답글:** 원래 컨셉은 AI가 게시글을 보고 BTS 멤버 말투로 답글을 다는 것이었습니다. 모델을 연결하면 비용이 들어서 지금은 정해 둔 문구에서 고르는 스텁으로 대신합니다. 글을 올리면 몇 초 뒤 멤버 한 명이 답글을 답니다. 글에 멤버 이름(예: 지민, 정국)이 있으면 그 멤버, 없으면 작성자의 최애 멤버, 그것도 없으면 아무 멤버가 답합니다. 댓글에 멤버 이름을 쓰면 그 멤버가 답합니다. 화면에는 "자동 답글" 표시가 붙고, 실제 멤버가 쓴 글이 아닙니다. 문구와 규칙은 [`backend/src/memberReply.js`](backend/src/memberReply.js)에 있고, 진짜 모델로 바꿀 때는 그 파일의 `generateReply()`만 바꾸면 됩니다. 끄려면 `MEMBER_REPLY=false`, 답글까지 걸리는 시간은 `MEMBER_REPLY_DELAY_MS`(기본 3000).
 - **동작 확인:** 띄운 뒤 `scripts/smoke-test.sh`를 실행하면 가입, 인증, 로그인, 사진 업로드, 글쓰기, 멤버 자동 답글, 웹 화면까지 차례로 확인합니다. GitHub Actions에서도 push와 PR마다 같은 검사가 돕니다.
 - **끄기:** `docker compose down` (데이터까지 지우려면 `docker compose down -v`)
@@ -28,7 +28,9 @@ docker compose up --build -d
 `.env.example`을 `.env`로 복사해 고친 뒤 같은 명령으로 띄웁니다. 최소한 아래 두 가지는 바꾸세요.
 
 - `API_URL`: 브라우저가 접속할 백엔드 주소 (예: `https://api.example.com`). 웹을 빌드할 때 들어가므로 바꾼 뒤에는 `--build`로 다시 빌드해야 합니다.
-- `JWT_SECRET`: 로그인 토큰 서명 키
+- `JWT_SECRET`: 로그인 토큰 서명 키. 기본값을 그대로 쓰면 누구나 다른 사람으로 로그인할 수 있습니다
+
+비밀번호는 해시로만 저장합니다. 예전에 만든 계정은 다음에 로그인할 때 자동으로 바뀝니다.
 
 S3와 Mailgun 키를 넣으면 원래처럼 S3 업로드와 인증 메일을 씁니다. 3000, 4000 포트 앞에 HTTPS 리버스 프록시(nginx, Caddy 등)를 두는 것을 권합니다.
 

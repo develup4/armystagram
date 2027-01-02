@@ -117,7 +117,7 @@ export default withRouter(({ loading, history }) => {
   const searchInput = useInput('');
   const onSearchSubmit = (e) => {
     e.preventDefault();
-    history.push(`/search?term=${searchInput.value}`);
+    history.push(`/search?term=${encodeURIComponent(searchInput.value)}`);
   };
 
   return (
