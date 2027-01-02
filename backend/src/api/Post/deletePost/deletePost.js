@@ -8,7 +8,7 @@ export default {
       const { id } = args;
       const mine = await prisma.$exists.post({ id, user: { id: request.user.id } });
       if (!mine) throw Error('내가 쓴 글만 지울 수 있어요');
-      return prisma.deletePost({ where: { id } });
+      return prisma.deletePost({ id });
     },
   },
 };
