@@ -4,7 +4,7 @@
 import './env';
 import crypto from 'crypto';
 import { prisma } from '../generated/prisma-client';
-import { defaultProfile } from './utils';
+import { defaultProfile, hashPassword, clientPassword } from './utils';
 
 export const MEMBERS = ['RM', 'Jin', 'SUGA', 'j-hope', 'Jimin', 'V', 'JungKook'];
 
@@ -15,7 +15,7 @@ const seed = async () => {
       username,
       email: `${username.toLowerCase().replace(/[^a-z]/g, '')}@members.armystagram.local`,
       // 멤버 계정은 로그인용이 아니다. 필요하면 MEMBER_PASSWORD 로 정한다
-      password: process.env.MEMBER_PASSWORD || crypto.randomBytes(12).toString('hex'),
+      password: await hashPassword(clientPassword(process.env.MEMBER_PASSWORD || crypto.randomBytes(12).toString('hex'))),
       isMember: true,
       Secret: '',
       profile: defaultProfile(),

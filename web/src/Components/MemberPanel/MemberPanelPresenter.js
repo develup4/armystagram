@@ -9,9 +9,12 @@ const MemberPanel = styled.div`
   display: flex;
   justify-content: space-around;
   align-items: center;
+  overflow-x: auto;
 `;
 
 const Member = styled.span`
+  flex: none;
+  margin: 0 4px;
   cursor: pointer;
   display: flex;
   flex-direction: column;

@@ -2,8 +2,7 @@ type User {
   id: ID!
   profile: String
   username: String!
-  email: String!
-  password: String!
+  email: String
   isMember: Boolean
   isFollowing: Boolean!
   followingMe: Boolean!
@@ -18,7 +17,6 @@ type User {
   comments: [Comment!]!
   rooms: [Room!]!
   mostLike: String
-  Secret: String!
   createdAt: String
   updatedAt: String
 }

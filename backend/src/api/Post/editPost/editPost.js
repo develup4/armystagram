@@ -10,11 +10,11 @@ export default {
       const post = await prisma.$exists.post({ id, user: { id: user.id } });
       if (post) {
         return prisma.updatePost({
-          data: { caption, location },
+          data: { caption },
           where: { id },
         });
       } else {
-        throw Error('Temporary error!');
+        throw Error('내가 쓴 글만 고칠 수 있어요');
       }
     },
   },

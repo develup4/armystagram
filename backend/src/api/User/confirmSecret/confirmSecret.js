@@ -5,13 +5,12 @@ export default {
   Mutation: {
     confirmSecret: async (_, args) => {
       const { email, secret } = args;
-      console.log(`Confirm secret attempt ${email} ${secret}`);
+      console.log(`Confirm secret attempt ${email}`);
 
       const user = await prisma.user({ email });
-      console.log(user);
-      console.log(`User's secret : ${user.Secret}`);
 
-      if (user.Secret === secret) {
+      // 인증을 마친 계정은 Secret 이 비어 있다. 빈 값을 보내 로그인하지 못하게 막는다
+      if (user && user.Secret && user.Secret === secret) {
         await prisma.updateUser({
           where: { id: user.id },
           data: {
@@ -19,9 +18,7 @@ export default {
           },
         });
 
-        const token = generateToken(user.id);
-        console.log(`Generated token : ${token}`);
-        return token;
+        return generateToken(user.id);
       } else {
         return '';
       }
